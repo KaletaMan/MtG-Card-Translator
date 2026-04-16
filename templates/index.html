@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>MTG Card Translator</title>
+</head>
+<body>
+    <h1>Tłumacz kart MTG</h1>
+
+    {% if error %}
+        <p style="color:red;"><strong>{{ error }}</strong></p>
+    {% endif %}
+
+    <form action="/card" method="post">
+        <label for="name">Nazwa karty:</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit">Szukaj</button>
+    </form>
+
+    <hr>
+
+    <p>Możesz też użyć API JSON:</p>
+    <code>/api/card?name=Lightning Bolt</code>
+</body>
+</html>

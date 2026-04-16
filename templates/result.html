@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Wynik - {{ card.name }}</title>
+</head>
+<body>
+    <h1>{{ card.name }}</h1>
+
+    {% if card.image_url %}
+        <img src="{{ card.image_url }}" alt="{{ card.name }}" style="max-width: 300px;">
+    {% endif %}
+
+    <p><strong>Nazwa po angielsku:</strong> {{ card.name }}</p>
+    <p><strong>Tłumaczenie nazwy:</strong> {{ card.name_pl }}</p>
+    <p><strong>Typ:</strong> {{ card.type_line }}</p>
+    <p><strong>Koszt many:</strong> {{ card.mana_cost }}</p>
+    <p><strong>Mana value:</strong> {{ card.mana_value }}</p>
+    <p><strong>Kolor:</strong> {{ card.color_desc }}</p>
+    <p><strong>Rzadkość:</strong> {{ card.rarity }}</p>
+    <p><strong>Set:</strong> {{ card.set_name }}</p>
+
+    <hr>
+
+    <h2>Oracle text (EN)</h2>
+    <pre>{{ card.oracle_text_en }}</pre>
+
+    <h2>Tłumaczenie (PL)</h2>
+    <pre>{{ card.oracle_text_pl }}</pre>
+
+    {% if card.flavor_text_en %}
+        <h2>Flavor text (EN)</h2>
+        <pre>{{ card.flavor_text_en }}</pre>
+
+        <h2>Flavor text (PL)</h2>
+        <pre>{{ card.flavor_text_pl }}</pre>
+    {% endif %}
+
+    <p><a href="{{ card.scryfall_uri }}" target="_blank">Zobacz kartę w Scryfall</a></p>
+    <p><a href="/">Wróć</a></p>
+</body>
+</html>
